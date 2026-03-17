@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="{{ info.mo_ta }}">
+    <title>{{ info.ten }} - Sân Bóng Đá Đỉnh Cao Tại Bình Quới</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⚽</text></svg>">
+</head>
+<body>
+
+    <!-- NAVBAR -->
+    <nav class="navbar" id="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <span class="logo-icon">⚽</span>
+                <span class="logo-text">ALASKA</span>
+            </div>
+            <ul class="nav-links">
+                <li><a href="#home">Trang Chủ</a></li>
+                    <li><a href="#loai-san">Loại Sân</a></li>
+                    <li><a href="#dich-vu">Dịch Vụ</a></li>
+                    <li><a href="#bang-gia">Bảng Giá</a></li>
+                <li><a href="#danh-gia">Đánh Giá</a></li>
+                <li><a href="#lien-he">Liên Hệ</a></li>
+            </ul>
+            <a href="https://zalo.me/0334131313" target="_blank" class="btn-nav">Đặt Sân Ngay</a>
+            <button class="hamburger" id="hamburger">☰</button>
+        </div>
+    </nav>
+
+    <!-- HERO SECTION -->
+    <section class="hero" id="home">
+        <div class="hero-bg">
+            <img src="{{ url_for('static', filename='images/hero.png') }}" alt="Sân Banh Alaska" class="hero-img">
+            <div class="hero-overlay"></div>
+        </div>
+        <div class="hero-content">
+            <div class="hero-badge">
+                <span>🏆</span> Sân Bóng Đá Chất Lượng Cao
+            </div>
+            <h1 class="hero-title">
+                SÂN BANH<br>
+                <span class="gradient-text">ALASKA</span>
+            </h1>
+            <p class="hero-subtitle">Địa điểm thi đấu lý tưởng – Cỏ nhân tạo cao cấp, đèn LED hiện đại, không gian đẳng cấp</p>
+            <div class="hero-address">
+                <span>📍</span> {{ info.dia_chi }}
+            </div>
+            <div class="hero-actions">
+                <a href="https://zalo.me/0334131313" target="_blank" class="btn-primary">
+                    <span>Đặt Sân Ngay</span>
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+                </a>
+                <a href="#loai-san" class="btn-secondary">Xem Loại Sân</a>
+            </div>
+            <div class="hero-stats">
+                <div class="stat">
+                    <span class="stat-number">4.9★</span>
+                    <span class="stat-label">Đánh Giá</span>
+                </div>
+            </div>
+        </div>
+        <div class="scroll-indicator">
+            <div class="scroll-dot"></div>
+        </div>
+    </section>
+
+    <!-- LOẠI SÂN -->
+    <section class="section" id="loai-san">
+        <div class="container">
+            <div class="section-header">
+                <div class="section-tag">Loại Sân</div>
+                <h2 class="section-title">Đa Dạng <span class="gradient-text">Sân Thi Đấu</span></h2>
+                <p class="section-sub">Chúng tôi cung cấp nhiều loại sân phù hợp với mọi nhu cầu và quy mô trận đấu</p>
+            </div>
+            <div class="cards-grid">
+                {% for san in loai_san %}
+                <div class="card san-card" data-aos="fade-up">
+                    <div class="card-icon">{{ san.icon }}</div>
+                    <h3 class="card-title">{{ san.ten }}</h3>
+                    <p class="card-desc">{{ san.mo_ta }}</p>
+                    <div class="card-meta">
+                        <span>🏟️ {{ san.so_luong }} sân</span>
+                    </div>
+                    <div class="price-quick">
+                        <span>Từ</span>
+                        <strong>{{ san.gia_sang }}đ</strong>
+                        <span>/90 phút</span>
+                    </div>
+                    <a href="#bang-gia" class="btn-card">Xem Bảng Giá</a>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+    </section>
+
+    <!-- DỊCH VỤ -->
+    <section class="section section-dark" id="dich-vu">
+        <div class="container">
+            <div class="section-header">
+                <div class="section-tag">Dịch Vụ</div>
+                <h2 class="section-title">Dịch Vụ & <span class="gradient-text">Kết Nối</span></h2>
+                <p class="section-sub">Giải pháp tối ưu cho những trận cầu của bạn</p>
+            </div>
+            <div class="amenities-grid">
+                {% for dv in dich_vu_the_thao %}
+                <div class="amenity-item" data-aos="zoom-in">
+                    <div class="amenity-icon">{{ dv.icon }}</div>
+                    <h4 class="amenity-name">{{ dv.ten }}</h4>
+                    <p class="amenity-desc">{{ dv.mo_ta }}</p>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+    </section>
+
+    <!-- BẢNG GIÁ -->
+    <section class="section" id="bang-gia">
+        <div class="container">
+            <div class="section-header">
+                <div class="section-tag">Bảng Giá</div>
+                <h2 class="section-title">Giá <span class="gradient-text">Hợp Lý</span></h2>
+                <p class="section-sub">Giá thuê sân theo từng khung giờ, đơn vị: VNĐ/90 phút</p>
+            </div>
+            <div class="pricing-table-wrapper">
+                <table class="pricing-table">
+                    <thead>
+                        <tr>
+                            <th>Loại Sân</th>
+                            <th>
+                                <div>🌅 Sáng</div>
+                                <small>06:00 – 11:00</small>
+                            </th>
+                            <th>
+                                <div>☀️ Chiều</div>
+                                <small>11:00 – 17:00</small>
+                            </th>
+                            <th class="highlight-col">
+                                <div>🌙 Tối</div>
+                                <small>17:00 – 23:00</small>
+                            </th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for san in loai_san %}
+                        <tr>
+                            <td class="san-name">{{ san.icon }} {{ san.ten }}</td>
+                            <td>{{ san.gia_sang }}đ</td>
+                            <td>{{ san.gia_chieu }}đ</td>
+                            <td class="highlight-col"><strong>{{ san.gia_toi }}đ</strong></td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+
+            {% if dich_vu %}
+            <div class="other-services" style="margin-top: 2rem;">
+                <div style="display: flex; flex-wrap: wrap; gap: 1rem; justify-content: center;">
+                    {% for dv in dich_vu %}
+                    <div style="background: rgba(255,255,255,0.05); padding: 1rem 2rem; border-radius: 12px; border: 1px border rgba(255,255,255,0.1); display: flex; align-items: center; gap: 1rem;">
+                        <span style="font-size: 1.5rem;">{{ dv.icon }}</span>
+                        <div>
+                            <div style="font-weight: 600; color: #fff;">{{ dv.ten }}</div>
+                            <div style="color: var(--primary); font-weight: 700;">{{ dv.gia }}đ <span style="font-weight: 400; font-size: 0.9em; opacity: 0.7;">/{{ dv.don_vi }}</span></div>
+                        </div>
+                    </div>
+                    {% endfor %}
+                </div>
+            </div>
+            {% endif %}
+        </div>
+    </section>
+
+    <!-- ĐẶT SÂN Nhanh Qua Zalo -->
+    <section class="section section-dark" id="dat-san">
+        <div class="container">
+                </form>
+                <div class="booking-success" id="booking-success" style="display:none;">
+                    <div class="success-icon">✅</div>
+                    <h3>Đặt Sân Thành Công!</h3>
+                    <p id="success-message"></p>
+                    <button onclick="resetForm()" class="btn-primary">Đặt Thêm</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ĐÁNH GIÁ -->
+    <section class="section" id="danh-gia">
+        <div class="container">
+            <div class="section-header">
+                <div class="section-tag">Đánh Giá</div>
+                <h2 class="section-title">Khách Hàng <span class="gradient-text">Nói Gì?</span></h2>
+                <p class="section-sub">Hàng trăm khách hàng tin tưởng – đây là những chia sẻ thực từ họ</p>
+            </div>
+            <div class="reviews-summary">
+                <div class="reviews-score">
+                    <span class="score-big">4.9</span>
+                    <div class="score-stars">★★★★★</div>
+                    <span class="score-label">Trung bình đánh giá</span>
+                </div>
+                <div class="score-bars">
+                    <div class="bar-row"><span>5★</span><div class="bar"><div class="bar-fill" style="width:85%"></div></div><span>85%</span></div>
+                    <div class="bar-row"><span>4★</span><div class="bar"><div class="bar-fill" style="width:12%"></div></div><span>12%</span></div>
+                    <div class="bar-row"><span>3★</span><div class="bar"><div class="bar-fill" style="width:3%"></div></div><span>3%</span></div>
+                    <div class="bar-row"><span>2★</span><div class="bar"><div class="bar-fill" style="width:0%"></div></div><span>0%</span></div>
+                    <div class="bar-row"><span>1★</span><div class="bar"><div class="bar-fill" style="width:0%"></div></div><span>0%</span></div>
+                </div>
+            </div>
+            <div class="reviews-grid">
+                {% for dg in danh_gia %}
+                <div class="review-card">
+                    <div class="review-header">
+                        <div class="review-avatar">{{ dg.avatar }}</div>
+                        <div class="review-meta">
+                            <strong class="review-name">{{ dg.ten }}</strong>
+                            <span class="review-date">{{ dg.ngay }}</span>
+                        </div>
+                        <div class="review-stars">
+                            {% for i in range(dg.sao) %}★{% endfor %}{% for i in range(5 - dg.sao) %}<span class="star-empty">★</span>{% endfor %}
+                        </div>
+                    </div>
+                    <p class="review-text">{{ dg.noi_dung }}</p>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+    </section>
+
+    <!-- LIÊN HỆ -->
+    <section class="section" id="lien-he">
+        <div class="container">
+            <div class="section-header">
+                <div class="section-tag">Liên Hệ</div>
+                <h2 class="section-title">Tìm Chúng <span class="gradient-text">Tôi</span></h2>
+            </div>
+            <div class="contact-grid">
+                <div class="contact-info">
+                    <div class="contact-item">
+                        <div class="contact-icon">📍</div>
+                        <div>
+                            <strong>Địa chỉ</strong>
+                            <p>{{ info.dia_chi }}</p>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <div class="contact-icon">📞</div>
+                        <div>
+                            <strong>Điện thoại</strong>
+                            <p>
+                                <a href="tel:0334131313">033 413 1313 (Anh Vấn)</a><br>
+                                <a href="tel:0933547063">0933 547 063 (Anh Ân)</a>
+                            </p>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <div class="contact-icon">🕐</div>
+                        <div>
+                            <strong>Giờ Mở Cửa</strong>
+                            <p>{{ info.gio_mo_cua }}</p>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <div class="contact-icon">📘</div>
+                        <div>
+                            <strong>Facebook</strong>
+                            <p><a href="{{ info.facebook }}" target="_blank">Sân Banh Alaska</a></p>
+                        </div>
+                    </div>
+                </div>
+                <div class="map-wrapper">
+                    <iframe 
+                        src="https://maps.google.com/maps?q=S%C3%A2n%20B%C3%B3ng%20Alaska%20B%C3%ACnh%20Qu%E1%BB%9Bi,%20558%2F52%20B%C3%ACnh%20Qu%E1%BB%9Bi,%20B%C3%ACnh%20Th%E1%BA%A1nh&t=&z=16&ie=UTF8&iwloc=&output=embed" 
+                        width="100%" height="400" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="Bản đồ Sân Bóng Alaska">
+                    </iframe>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <div class="footer-container">
+            <div class="footer-brand">
+                <div class="footer-logo">⚽ ALASKA</div>
+                <p>Sân bóng đá chất lượng cao tại Bình Quới.<br>Nơi những trận cầu đỉnh cao được tạo nên.</p>
+            </div>
+            <div class="footer-links">
+                <h4>Điều Hướng</h4>
+                <ul>
+                    <li><a href="#home">Trang Chủ</a></li>
+                    <li><a href="#loai-san">Loại Sân</a></li>
+                    <li><a href="#bang-gia">Bảng Giá</a></li>
+                    <li><a href="#dat-san">Đặt Sân</a></li>
+                    <li><a href="#lien-he">Liên Hệ</a></li>
+                </ul>
+            </div>
+            <div class="footer-contact">
+                <h4>Liên Hệ</h4>
+                <p>📍 {{ info.dia_chi }}</p>
+                <p>📞 {{ info.dien_thoai }}</p>
+                <p>🕐 {{ info.gio_mo_cua }}</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>© {{ year }} Sân Banh Alaska. All rights reserved. Made with ❤️ in Bình Quới.</p>
+        </div>
+    </footer>
+
+    <!-- FLOATING CHAT WIDGET -->
+    <div class="chat-widget" id="chat-widget">
+        <div class="chat-options" id="chat-options">
+            <!-- Zalo -->
+            <a href="https://zalo.me/0334131313" target="_blank" class="chat-btn zalo-btn" title="Chat qua Zalo">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/9/91/Zalo_Logo.svg/512px-Zalo_Logo.svg.png" alt="Zalo" width="24" height="24">
+                <span>033 413 1313 (Anh Vấn)</span>
+            </a>
+            <a href="https://zalo.me/0933547063" target="_blank" class="chat-btn zalo-btn" title="Chat qua Zalo">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/9/91/Zalo_Logo.svg/512px-Zalo_Logo.svg.png" alt="Zalo" width="24" height="24">
+                <span>0933 547 063 (Anh Ân)</span>
+            </a>
+            
+            <!-- Facebook -->
+            <a href="{{ info.facebook }}" target="_blank" class="chat-btn fb-btn" title="Truy cập Facebook">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/b/b8/2021_Facebook_icon.svg/2048px-2021_Facebook_icon.svg.png" alt="Facebook" width="24" height="24">
+                <span>Facebook</span>
+            </a>
+
+            <!-- Gọi điện -->
+            <a href="tel:0334131313" class="chat-btn call-btn" title="Gọi điện trực tiếp">
+                <span class="icon">📞</span>
+                <span>033 413 1313 (Anh Vấn)</span>
+            </a>
+            <a href="tel:0933547063" class="chat-btn call-btn" title="Gọi điện trực tiếp">
+                <span class="icon">📞</span>
+                <span>0933 547 063 (Anh Ân)</span>
+            </a>
+        </div>
+        <button class="chat-toggle" id="chat-toggle" aria-label="Mở liên hệ">
+            <svg class="chat-icon-open" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg>
+            <svg class="chat-icon-close" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:none;"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+        </button>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+</html>
