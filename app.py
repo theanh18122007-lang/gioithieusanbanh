@@ -7,7 +7,7 @@ app = Flask(__name__)
 SAN_BANH_INFO = {
     "ten": "Sân Banh Alaska",
     "dia_chi": "558/52 Bình Quới, Phường 28, Bình Thạnh, TP.HCM",
-    "dien_thoai": "0901 234 567",
+    "dien_thoai": "033 413 1313",
     "email": "alaska.football@gmail.com",
     "gio_mo_cua": "mở cửa 24/24 từ thứ 2 đến CN",
     "facebook": "https://www.facebook.com/san.banh.alaska",
